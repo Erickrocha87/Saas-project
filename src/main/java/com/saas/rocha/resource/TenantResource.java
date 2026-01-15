@@ -1,15 +1,13 @@
 package com.saas.rocha.resource;
 
 import com.saas.rocha.entity.Tenant;
+import com.saas.rocha.enums.Status;
 import com.saas.rocha.service.TenantService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,5 +26,22 @@ public class TenantResource {
     @GetMapping
     public ResponseEntity<List<Tenant>> getAllTenants() {
         return ResponseEntity.ok(tenantService.getAllTenants());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Tenant> getTenant(@PathVariable Long id) {
+        return ResponseEntity.ok().body(tenantService.getById(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTenant(@PathVariable Long id) {
+        tenantService.deleteTenant(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateStatus(@PathVariable Long id, @RequestBody Status status) {
+        tenantService.updateTenantStatus(id, status);
+        return ResponseEntity.ok().body("Status atualizado com sucesso");
     }
 }
